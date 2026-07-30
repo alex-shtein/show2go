@@ -1,0 +1,162 @@
+.nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 8px 20px;
+  background: var(--bg-page);
+  overflow-y: auto;
+  overflow-x: hidden;
+  border-right: 1px solid var(--border);
+}
+
+.list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 13px 14px 13px 11px;
+  border-radius: 40px;
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.15s;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.item:hover {
+  background: var(--bg-hover);
+}
+
+.item:global(.active) {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.icon {
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+.label {
+  /* при разворачивании — появляется с задержкой после sidebar */
+  transition: opacity 0.15s ease 0.12s, max-width 0.22s ease 0s;
+  max-width: 200px;
+  overflow: hidden;
+}
+
+@media (min-width: 1700px) {
+  .label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 13px 14px;
+  border-radius: 40px;
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  white-space: nowrap;
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  margin-top: auto;
+  margin-bottom: 8px;
+  flex-shrink: 0;
+}
+
+.toggle:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.toggle svg {
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+/* ─── Свёрнутое состояние ────────────────────────────────────── */
+.navCollapsed .label,
+.navCollapsed .toggle .label {
+  opacity: 0;
+  max-width: 0;
+  /* при сворачивании — исчезает мгновенно */
+  transition: opacity 0.05s ease 0s, max-width 0.22s ease 0s;
+}
+
+.navCollapsed .toggle {
+  justify-content: center;
+  padding: 13px;
+}
+
+/* ─── Телефон: таббар снизу ──────────────────────────────────── */
+@media (max-width: 599px) {
+  .toggle {
+    display: none;
+  }
+
+  .nav {
+    flex-direction: row;
+    padding: 0;
+    border-right: none;
+    height: 64px;
+    border-top: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .list {
+    flex-direction: row;
+    gap: 0;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
+  }
+
+  .item {
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px 4px;
+    border-radius: 8px;
+    flex: 1;
+    justify-content: center;
+    height: 100%;
+    width: auto;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* В таббаре не подсвечиваем серым при тапе/наведении (активность — цветом метки) */
+  .item:hover,
+  .item:active {
+    background: none;
+  }
+
+  .icon {
+    font-size: 26px;
+  }
+
+  .label {
+    font-size: 11px;
+    line-height: 1;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .item:global(.active) .label {
+    color: var(--accent);
+  }
+}

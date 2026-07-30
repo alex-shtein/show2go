@@ -1,0 +1,364 @@
+/* ─── Shared admin states ───────────────────────────────────── */
+
+.loading {
+  padding: 64px 24px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.error {
+  padding: 12px 16px;
+  background: rgba(244,33,46,0.06);
+  border: 1px solid rgba(244,33,46,0.2);
+  border-left: 3px solid var(--danger);
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--danger);
+}
+
+.empty {
+  padding: 64px 24px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 17px;
+}
+
+.emptyIcon {
+  font-size: 48px;
+  margin-bottom: 12px;
+  opacity: 0.5;
+}
+
+/* ─── Блок назначения администратора ─────────────────────── */
+
+.promoteBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.promoteTitle {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-h);
+}
+
+.promoteSearchRow {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.promoteInputWrap {
+  position: relative;
+  flex: 1;
+}
+
+.promoteInputIcon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 16px;
+  pointer-events: none;
+}
+
+.promoteInput {
+  width: 100%;
+  padding: 10px 12px 10px 36px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 15px;
+  color: var(--text);
+  outline: none;
+  box-sizing: border-box;
+}
+
+.promoteInput:focus {
+  border-color: var(--accent);
+}
+
+.promoteResults {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.promoteEmpty {
+  padding: 12px 4px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.promoteAlready {
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.promoteResult {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  flex-wrap: wrap;
+}
+
+.promoteResultInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.promoteResultUsername {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-h);
+}
+
+.promoteResultEmail {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* ─── Кнопки действий ────────────────────────────────────── */
+
+.approveBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--btn-radius);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.15s;
+  flex-shrink: 0;
+}
+
+.approveBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.approveBtn:hover:not(:disabled) {
+  opacity: 0.88;
+}
+
+/* ─── Таблица администраторов ────────────────────────────── */
+
+.list {
+  border: 1px solid var(--bg-input);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg-card);
+}
+
+.tableHeader {
+  display: flex;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--bg-input);
+  background: var(--bg-input);
+}
+
+.colHead {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.colHead:nth-child(1) { flex: 3; }
+.colHead:nth-child(2) { flex: 1.5; }
+.colHead:nth-child(3) { flex: 1.2; }
+.colHead:nth-child(4) { flex: 1.5; }
+
+.row {
+  border-bottom: 1px solid var(--bg-input);
+}
+.row:not(:has(~ .row)) { border-bottom: none; }
+
+.rowScroll {
+  display: flex;
+  overflow-x: scroll;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  touch-action: pan-x;
+}
+
+.rowScroll::-webkit-scrollbar { display: none; }
+
+.rowContent {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: 100%;
+  padding: 12px 16px;
+  scroll-snap-align: start;
+  transition: background 0.12s;
+}
+
+.row:hover .rowContent { background: var(--bg-hover); }
+
+.col {
+  font-size: 15px;
+  color: var(--text);
+}
+
+.colEmail    { flex: 3; min-width: 0; }
+.colUsername { flex: 1.5; min-width: 0; }
+.colType     { flex: 1.2; min-width: 90px; }
+.colDate     { flex: 1.5; min-width: 120px; color: var(--text-muted); font-size: 15px; }
+
+.rowActions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: stretch;
+  scroll-snap-align: end;
+}
+
+/* ─── Кнопка «Снять роль» ────────────────────────────────── */
+
+.demoteBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex: 1;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0 20px;
+  transition: background 0.15s;
+  background: none;
+  color: var(--text-muted);
+  border-left: 1px solid var(--bg-input);
+}
+
+.demoteBtn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.demoteBtn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.demoteBtn svg {
+  font-size: 18px;
+}
+
+/* ─── Кнопка «Повысить» ──────────────────────────────────── */
+
+.promoteRoleBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex: 1;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0 20px;
+  white-space: nowrap;
+  transition: background 0.15s;
+  background: none;
+  color: var(--text-muted);
+  border-left: 1px solid var(--bg-input);
+}
+
+.promoteRoleBtn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.promoteRoleBtn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.promoteRoleBtn svg {
+  font-size: 18px;
+}
+
+/* ─── Badge ──────────────────────────────────────────────── */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 40px;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.badgeSuperadmin { background: rgba(170,59,255,0.12); color: var(--accent); }
+.badgeAdmin      { background: rgba(245,158,11,0.12); color: var(--warning, #f59e0b); }
+.badgeNeutral    { background: var(--bg-hover); color: var(--text-muted); }
+
+/* ─── Адаптив ────────────────────────────────────────────── */
+
+@media (max-width: 640px) {
+  .tableHeader { display: none; }
+
+  .rowContent {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 14px 16px;
+    width: unset;
+    scroll-snap-align: unset;
+  }
+
+  .col {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex: unset !important;
+    min-width: unset !important;
+    font-size: 14px;
+  }
+
+  .col::before {
+    content: attr(data-label);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .rowActions {
+    width: 100% !important;
+    height: 48px;
+    border-top: 1px solid var(--border);
+    scroll-snap-align: unset;
+  }
+
+  .rowScroll {
+    flex-direction: column;
+    overflow-x: unset;
+    scroll-snap-type: unset;
+  }
+
+  .promoteSearchRow { flex-direction: column; align-items: stretch; }
+}

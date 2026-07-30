@@ -1,0 +1,285 @@
+/* Меню профиля в шапке — визуально в паре с виджетом кошелька. */
+.widget {
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* ─── Кнопка-аватар ──────────────────────────────────────────── */
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 50%;
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition: opacity 0.18s;
+}
+
+.trigger:hover,
+.triggerOpen {
+  opacity: 0.85;
+}
+
+.guestIcon {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: var(--text-muted);
+}
+
+/* ─── Дропдаун ───────────────────────────────────────────────── */
+.dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 290px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  z-index: 500;
+  animation: dropIn 0.18s cubic-bezier(0.34, 1.3, 0.64, 1);
+  transform-origin: top right;
+  padding-bottom: 6px;
+}
+
+@keyframes dropIn {
+  from { opacity: 0; transform: scale(0.92) translateY(-6px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ─── Шапка меню ─────────────────────────────────────────────── */
+.head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+}
+
+.avatarBtn {
+  position: relative;
+  border: none;
+  background: none;
+  padding: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.avatarOverlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.avatarBtn:hover .avatarOverlay {
+  opacity: 1;
+}
+
+.avatarUploading {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: var(--accent);
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.headInfo {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.headName {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.headEmail {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ─── Служебное ──────────────────────────────────────────────── */
+.divider {
+  height: 1px;
+  background: var(--bg-input);
+  margin: 6px 0;
+}
+
+.sectionLabel {
+  padding: 8px 16px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ─── Тема ───────────────────────────────────────────────────── */
+.themeGroup {
+  display: flex;
+  gap: 6px;
+  padding: 0 12px 8px;
+}
+
+.themeBtn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 4px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: none;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.themeBtn svg {
+  font-size: 16px;
+}
+
+.themeBtn:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.themeBtnActive {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+/* ─── Строки-действия ────────────────────────────────────────── */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: calc(100% - 12px);
+  margin: 0 6px;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: none;
+  color: var(--text);
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+  text-align: left;
+}
+
+.row:hover {
+  background: var(--bg-hover);
+}
+
+.row:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.rowIcon {
+  font-size: 17px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.rowLabel {
+  font-weight: 600;
+  flex: 1;
+}
+
+.rowStatusActive {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--success);
+}
+
+.rowStatusMuted {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.rowDanger {
+  color: var(--danger, #f4212e);
+}
+
+.rowDanger .rowIcon {
+  color: var(--danger, #f4212e);
+}
+
+/* ─── Гость ──────────────────────────────────────────────────── */
+.guestActions {
+  display: flex;
+  gap: 8px;
+  padding: 8px 12px 6px;
+}
+
+.guestBtnOutline,
+.guestBtnFilled {
+  flex: 1;
+  padding: 9px 0;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  transition: opacity 0.15s, background 0.15s;
+}
+
+.guestBtnOutline {
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.guestBtnOutline:hover {
+  background: var(--bg-hover);
+}
+
+.guestBtnFilled {
+  background: var(--accent);
+  color: #fff;
+}
+
+.guestBtnFilled:hover {
+  opacity: 0.9;
+}
+
+/* ─── Телефон ────────────────────────────────────────────────── */
+@media (max-width: 599px) {
+  .dropdown {
+    right: -8px;
+    width: calc(100vw - 32px);
+    max-width: 300px;
+  }
+}

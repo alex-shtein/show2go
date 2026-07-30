@@ -1,0 +1,213 @@
+.modal {
+  background: #12111a;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ─── Шапка ─────────────────────────────────────────────────── */
+.scannerHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.back {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.85rem;
+  cursor: pointer;
+  padding: 4px 0;
+  flex-shrink: 0;
+  white-space: nowrap;
+  transition: color 0.15s;
+}
+
+.back:hover { color: #fff; }
+
+.eventName {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ─── Видео + прицел ─────────────────────────────────────────── */
+.body {
+  padding: 20px 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.viewfinder {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #000;
+}
+
+.reader {
+  width: 100%;
+  display: block;
+}
+
+.reader video {
+  width: 100% !important;
+  display: block;
+}
+
+.reader > div {
+  border: none !important;
+}
+
+.corners {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.corners::before,
+.corners::after,
+.cornerBr,
+.cornerBl {
+  content: '';
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-color: #fff;
+  border-style: solid;
+  opacity: 0.9;
+}
+
+.corners::before { top: 12px; left: 12px; border-width: 3px 0 0 3px; border-radius: 4px 0 0 0; }
+.corners::after  { top: 12px; right: 12px; border-width: 3px 3px 0 0; border-radius: 0 4px 0 0; }
+.cornerBr { bottom: 12px; right: 12px; border-width: 0 3px 3px 0; border-radius: 0 0 4px 0; }
+.cornerBl { bottom: 12px; left: 12px; border-width: 0 0 3px 3px; border-radius: 0 0 0 4px; }
+
+.hint {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.4);
+  text-align: center;
+  padding-bottom: 20px;
+}
+
+.error {
+  background: rgba(239, 68, 68, 0.15);
+  color: #fca5a5;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.82rem;
+  text-align: center;
+  margin: 0 20px 16px;
+}
+
+.cameraError {
+  color: #fca5a5;
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+/* ─── Экран результата ──────────────────────────────────────── */
+.result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: 28px 20px 20px;
+}
+
+.resultIcon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(74, 222, 128, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.resultIcon svg {
+  width: 32px;
+  height: 32px;
+  color: #4ade80;
+}
+
+.resultOk {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #4ade80;
+  margin-bottom: 20px;
+}
+
+.resultCard {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.resultRow {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 16px;
+}
+
+.resultRow + .resultRow {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.resultLabel {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.resultValue {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #fff;
+}
+
+.resultValueMono {
+  font-family: monospace;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.resultActions {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.btn {
+  flex: 1;
+  padding: 12px;
+  border-radius: var(--btn-radius);
+  border: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.btn:hover { opacity: 0.85; }
+
+.btnNext  { background: #7c3aed; color: #fff; }
+.btnClose { background: rgba(255, 255, 255, 0.08); color: rgba(255, 255, 255, 0.8); }

@@ -1,0 +1,146 @@
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 20px 20px;
+}
+
+/* ─── Сводка ────────────────────────────────────────────────── */
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-input);
+}
+
+.summaryRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.summaryRow b {
+  color: var(--text-h);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tierTag {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: var(--accent-bg, rgba(170, 59, 255, 0.12));
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ─── ShowCash ──────────────────────────────────────────────── */
+.showcash {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.showcashOn {
+  border-color: var(--accent);
+  background: var(--accent-bg, rgba(170, 59, 255, 0.08));
+}
+
+.showcashInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.showcashTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.showcashNote {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ─── Итог ──────────────────────────────────────────────────── */
+.total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.totalValue {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.error {
+  padding: 10px 12px;
+  border: 1px solid rgba(244, 33, 46, 0.3);
+  border-radius: 10px;
+  background: rgba(244, 33, 46, 0.08);
+  font-size: 13px;
+  color: var(--danger);
+}
+
+.muted {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* ─── Кнопки ────────────────────────────────────────────────── */
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btnPay,
+.btnSecondary {
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.15s, background 0.15s, color 0.15s;
+}
+
+.btnPay {
+  flex: 1;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+}
+
+.btnPay:hover:not(:disabled) { opacity: 0.9; }
+.btnPay:disabled { opacity: 0.6; cursor: default; }
+
+.btnSecondary {
+  flex-shrink: 0;
+  padding: 12px 20px;
+  border: 1px solid var(--border);
+  background: none;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.btnSecondary:hover { background: var(--bg-hover); color: var(--text); }

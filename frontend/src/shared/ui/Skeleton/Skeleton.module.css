@@ -1,0 +1,27 @@
+/* Базовый силуэт-плейсхолдер с мягким пульсом (работает в обеих темах). */
+.skeleton {
+  display: block;
+  flex-shrink: 0;
+  background: var(--bg-input);
+  border-radius: 8px;
+  animation: skeletonPulse 1.3s ease-in-out infinite;
+}
+
+.static {
+  animation: none;
+}
+
+@keyframes skeletonPulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.5; }
+}
+
+.textGroup {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
+}

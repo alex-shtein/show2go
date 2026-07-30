@@ -1,0 +1,118 @@
+@font-face {
+  font-family: 'Manrope';
+  src: url('/fonts/manrope.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Границ нет — фигуры различаются оттенком (см. theme-context.jsx). */
+  --bg: #ffffff;
+  --bg-page: #f8f5fd;          /* нежно-фиолетовый фон страницы (под плавающей панелью) */
+  --bg-card: #f8fafc;
+  --bg-secondary: #f8fafc;
+  --bg-hover: #eef1f5;
+  --bg-input: #eaeef3;
+  --ticket-back: #eaeef3;
+  --border: transparent;
+  --radius: 16px;          /* единый радиус скругления поверхностей */
+  --btn-radius: 999px;     /* единый радиус всех кнопок-действий (пилюля) */
+  --text: #0f1419;
+  --text-muted: #536471;
+  --text-h: #0f1419;
+  --accent: #aa3bff;
+  --accent-hover: #8b2de0;
+  --accent-bg: rgba(170, 59, 255, 0.1);
+  --danger: #f4212e;
+  --success: #00ba7c;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08);
+  /* sidebar-width и контентные ширины управляются через --col в layout.css */
+
+  font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg-page);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Внешний скролл: прокручивается документ (окно). Горизонтальный вылет гасим
+   через clip, а НЕ hidden: hidden делает overflow-y:auto и на html, и на body —
+   появляются два вертикальных скроллбара. clip обрезает без скролл-контейнера. */
+html,
+body,
+#root {
+  overflow-x: clip;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--text);
+  background: var(--bg-input);
+  border: 1px solid transparent;
+  border-radius: 40px;
+  padding: 10px 16px;
+  outline: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent);
+  background: var(--bg);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+}
+
+select option {
+  background: var(--bg);
+  border-radius: 0;
+}
+
+h1, h2, h3, h4 {
+  color: var(--text-h);
+  font-weight: 700;
+}
+

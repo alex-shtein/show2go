@@ -1,0 +1,119 @@
+.outer {
+  height: 100vh;
+  overflow-y: auto;
+  background: var(--bg-page);
+  padding: 40px 20px 60px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.doc {
+  width: 100%;
+  max-width: 780px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15), 0 0 0 1px rgba(0,0,0,0.06);
+  border-radius: 16px;
+  padding: 56px 72px 72px;
+  position: relative;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  color: #555;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 36px;
+  transition: color 0.15s;
+  font-family: inherit;
+}
+
+.back:hover { color: #000; }
+
+.docHeader {
+  border-bottom: 2px solid #000;
+  padding-bottom: 20px;
+  margin-bottom: 28px;
+}
+
+.meta {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #888;
+  margin-bottom: 8px;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 800;
+  color: #000;
+  line-height: 1.2;
+  margin: 0 0 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: #555;
+  font-weight: 500;
+}
+
+.content {
+  font-size: 14px;
+  color: #111;
+  line-height: 1.75;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.content p { margin: 0; }
+
+.content h2 {
+  font-size: 13px;
+  font-weight: 800;
+  color: #000;
+  margin: 14px 0 -2px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 6px;
+}
+
+.content ul {
+  margin: 0;
+  padding-left: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  list-style: disc;
+}
+
+.content ul li { padding-left: 4px; }
+
+.content strong { font-weight: 700; }
+
+.content a {
+  color: #0a6ed1;
+  text-decoration: underline;
+}
+
+.content a:hover { color: #0550a0; }
+
+@media (max-width: 800px) {
+  .doc { padding: 40px 32px 56px; }
+}
+
+@media (max-width: 599px) {
+  .outer { padding: 12px; background: var(--bg-page); }
+  .doc { padding: 24px 20px 48px; }
+}

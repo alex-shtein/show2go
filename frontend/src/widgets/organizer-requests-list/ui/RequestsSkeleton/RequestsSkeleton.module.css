@@ -1,0 +1,36 @@
+.list {
+  background: var(--bg-card);
+  border: 1px solid var(--bg-input);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--bg-input);
+}
+
+.card:last-child {
+  border-bottom: none;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}

@@ -1,0 +1,22 @@
+.wrapper {
+  overflow: hidden;
+}
+
+.slide {
+  left: 10%;
+  width: 80%;
+  aspect-ratio: 16 / 9;
+}
+
+@media (max-width: 599px) {
+  .slide {
+    left: 0;
+    width: 100%;
+  }
+
+  .wrapper {
+    margin: 0 12px;
+    overflow: visible;
+    margin-top: 24px;
+  }
+}

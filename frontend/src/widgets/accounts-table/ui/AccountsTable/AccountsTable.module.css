@@ -1,0 +1,195 @@
+/* ─── Shared admin states ───────────────────────────────────── */
+
+.loading {
+  padding: 64px 24px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.error {
+  margin: 16px 24px;
+  padding: 12px 16px;
+  background: rgba(244,33,46,0.06);
+  border: 1px solid rgba(244,33,46,0.2);
+  border-left: 3px solid var(--danger);
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--danger);
+}
+
+.empty {
+  padding: 64px 24px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 17px;
+}
+
+.emptyIcon {
+  font-size: 48px;
+  margin-bottom: 12px;
+  opacity: 0.5;
+}
+
+/* ─── Таблица аккаунтов ─────────────────────────────────────── */
+
+.searchBlock {
+  background: var(--bg-secondary);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.list {
+  border: 1px solid var(--bg-input);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg-card);
+}
+
+.header {
+  display: flex;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--bg-input);
+  background: var(--bg-input);
+}
+
+.colHead {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.row {
+  border-bottom: 1px solid var(--bg-input);
+}
+.row:not(:has(~ .row)) { border-bottom: none; }
+
+.rowScroll {
+  display: flex;
+  overflow-x: scroll;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  /* по вертикали свайп уходит к странице (не блокируем скролл) */
+  touch-action: pan-x;
+}
+
+.rowScroll::-webkit-scrollbar { display: none; }
+
+.rowContent {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: 100%;
+  padding: 12px 16px;
+  scroll-snap-align: start;
+  transition: background 0.12s;
+}
+
+.row:hover .rowContent { background: var(--bg-hover); }
+
+.col {
+  font-size: 15px;
+  color: var(--text);
+}
+
+.rowActions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: stretch;
+  scroll-snap-align: end;
+}
+
+/* ─── Колонки ───────────────────────────────────────────────── */
+
+.colEmail    { flex: 3; min-width: 0; }
+.colUsername { flex: 2; min-width: 0; color: var(--text-muted); font-size: 15px; }
+.colType     { flex: 1.2; min-width: 90px; }
+.colDate     { flex: 1.5; min-width: 120px; color: var(--text-muted); font-size: 15px; }
+
+.list:not(.listAdmins) .colHead:nth-child(1) { flex: 3; }
+.list:not(.listAdmins) .colHead:nth-child(2) { flex: 2; }
+.list:not(.listAdmins) .colHead:nth-child(3) { flex: 1.2; }
+.list:not(.listAdmins) .colHead:nth-child(4) { flex: 1.5; }
+
+.listAdmins .colHead:nth-child(1) { flex: 3; }
+.listAdmins .colHead:nth-child(2) { flex: 1.2; }
+.listAdmins .colHead:nth-child(3) { flex: 1.5; }
+
+/* ─── Badge ─────────────────────────────────────────────────── */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 40px;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.badgeApproved { background: rgba(0,186,124,0.12);   color: var(--success); }
+.badgeNeutral  { background: rgba(113,118,123,0.15); color: var(--text-muted); }
+
+/* ─── Адаптив ────────────────────────────────────────────────── */
+
+@media (max-width: 640px) {
+  .header { display: none; }
+
+  .rowContent {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 14px 16px;
+    width: unset;
+    scroll-snap-align: unset;
+  }
+
+  .col {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex: unset !important;
+    min-width: unset !important;
+    font-size: 14px;
+    color: var(--text) !important;
+  }
+
+  .col::before {
+    content: attr(data-label);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .colEmail {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .colEmail::before {
+    content: 'Email';
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .emailIcon { display: none; }
+
+  .rowActions {
+    flex-direction: row;
+    width: 100% !important;
+    height: 48px;
+    border-top: 1px solid var(--bg-input);
+    scroll-snap-align: unset;
+  }
+
+  .rowScroll {
+    flex-direction: column;
+    overflow-x: unset;
+    scroll-snap-type: unset;
+  }
+}

@@ -1,0 +1,68 @@
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 12px 12px;
+}
+
+.actionsRow {
+  display: flex;
+  gap: 6px;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 14px;
+  border-radius: var(--btn-radius);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s, background 0.15s;
+  border: none;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btnPreview {
+  background: var(--bg-input);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.btnPreview:hover:not(:disabled) {
+  color: var(--text);
+  border-color: var(--text-muted);
+}
+
+.btnApprove {
+  background: var(--success);
+  color: #fff;
+}
+
+.btnApprove:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+.btnReject {
+  background: transparent;
+  border: 1.5px solid var(--danger);
+  color: var(--danger);
+}
+
+.btnReject:hover:not(:disabled) {
+  background: rgba(244, 33, 46, 0.07);
+}
+
+.cardError {
+  font-size: 12px;
+  color: var(--danger);
+  margin-top: 2px;
+}

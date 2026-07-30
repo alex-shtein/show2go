@@ -1,0 +1,77 @@
+/* Подвал: во всю ширину панели, без градиента. Компактный, в одну строку:
+   контакты слева · реквизиты в центре · © справа. */
+.footer {
+  width: 100%;
+  background: var(--bg-card);
+  border-top: 1px solid var(--bg-hover);
+  /* Нижние углы скруглены — как конец страницы (совпадает с радиусом панели) */
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px;
+}
+
+@media (max-width: 599px) {
+  /* На телефоне панель без скругления — footer тоже прямой */
+  .footer { border-radius: 0; }
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 20px 28px;
+  flex-wrap: wrap;
+}
+
+.contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text);
+  transition: color 0.15s;
+}
+
+.contact:hover {
+  color: var(--accent);
+}
+
+.legal {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.copy {
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+@media (max-width: 599px) {
+  .inner {
+    gap: 12px;
+    padding: 14px 16px;
+  }
+  .legal {
+    min-width: 0;
+    flex-basis: 100%;
+    order: 3;
+  }
+  .copy {
+    order: 2;
+    margin-left: auto;
+  }
+}

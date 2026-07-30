@@ -1,0 +1,119 @@
+.title { font-size: 28px; font-weight: 800; color: var(--text-h); letter-spacing: -0.5px; }
+
+.form  { display: flex; flex-direction: column; gap: 14px; }
+
+.group { display: flex; flex-direction: column; gap: 6px; }
+.label { font-size: 13px; color: var(--text-muted); font-weight: 500; padding-left: 4px; }
+.group input { width: 100%; border-radius: 8px; }
+
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.radioGroup { display: flex; gap: 16px; padding: 10px 0 2px; }
+.radioLabel { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--text); cursor: pointer; }
+.radioLabel input[type="radio"] { accent-color: var(--accent); width: 16px; height: 16px; cursor: pointer; }
+
+.submit {
+  width: 100%; padding: 12px;
+  background: var(--accent); color: #fff;
+  border-radius: var(--btn-radius); font-size: 16px; font-weight: 700;
+  border: none; cursor: pointer; transition: background 0.15s; margin-top: 4px;
+}
+.submit:hover    { background: var(--accent-hover); }
+.submit:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.error {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 12px 14px;
+  background: rgba(244,33,46,0.06); border: 1px solid rgba(244,33,46,0.25);
+  border-left: 3px solid var(--danger); border-radius: 8px;
+  font-size: 14px; color: var(--danger); line-height: 1.4; white-space: pre-line;
+}
+.error::before {
+  content: '!'; display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; width: 18px; height: 18px;
+  background: var(--danger); color: #fff; border-radius: 50%;
+  font-size: 11px; font-weight: 800; margin-top: 1px;
+}
+
+.footer { font-size: 14px; color: var(--text-muted); text-align: center; }
+.footer a { color: var(--accent); font-weight: 600; }
+.footer a:hover { color: var(--accent-hover); }
+
+/* Контурная кнопка-ссылка (граница проявляется при наведении) */
+.backBtn {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  text-align: center;
+  background: none;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--btn-radius);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.backBtn:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+  border-color: var(--text-muted);
+}
+
+.success {
+  background: rgba(74,222,128,0.12); border: 1px solid rgba(74,222,128,0.3);
+  border-radius: 10px; padding: 14px 16px; color: #4ade80;
+  font-size: 0.9rem; text-align: center; line-height: 1.5;
+}
+
+.codeHint {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 6px; font-size: 13px; color: var(--text-muted); line-height: 1.5;
+}
+.resendBtn { background: none; border: none; color: var(--accent); font-size: 14px; font-weight: 600; cursor: pointer; padding: 0; }
+.resendBtn:disabled { color: var(--text-muted); cursor: not-allowed; }
+
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+.consent input[type="checkbox"] {
+  flex-shrink: 0;
+  margin-top: 1px;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.consentLink {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+  font-family: inherit;
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.consentLink:hover { opacity: 0.8; }
+
+.fieldError { font-size: 12px; color: var(--danger, #f4212e); margin-top: 3px; }
+.inputError  { border-color: var(--danger, #f4212e) !important; }
+
+.passwordWrap { position: relative; }
+.passwordWrap input { padding-right: 40px; }
+.passwordToggle {
+  position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; cursor: pointer; padding: 0;
+  color: var(--text-muted); display: flex; align-items: center;
+  font-size: 18px; line-height: 1;
+}
+.passwordToggle:hover { color: var(--text); }

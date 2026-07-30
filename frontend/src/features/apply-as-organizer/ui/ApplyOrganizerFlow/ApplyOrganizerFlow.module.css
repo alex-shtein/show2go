@@ -1,0 +1,216 @@
+/* ─── Макет "devise" ──────────────────────────────────────── */
+.devise {
+  display: flex;
+  width: 100%;
+  max-width: 900px;
+  gap: 60px;
+  align-items: center;
+  margin: 0 auto;
+  padding: 40px 24px;
+  min-height: 100vh;
+}
+
+.deviseMain {
+  flex: 0 0 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.deviseSub {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+  overflow: visible;
+  padding: 20px 0;
+}
+
+.deviseSubTitle {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-h);
+  line-height: 1.4;
+}
+
+.deviseSubNote {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+@media (max-width: 680px) {
+  .devise { flex-direction: column; gap: 32px; padding: 24px 16px; }
+  .deviseMain { flex: none; width: 100%; }
+  .deviseSub { display: none; }
+}
+
+/* ─── Заголовок, кнопка, ошибка, форма ───────────────────── */
+.title {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text-h);
+  letter-spacing: -0.5px;
+}
+
+.btnAuth {
+  width: 100%;
+  padding: 12px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: var(--btn-radius);
+  font-size: 16px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s;
+  margin-top: 4px;
+}
+
+.btnAuth:hover { background: var(--accent-hover); }
+.btnAuth:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  background: rgba(244, 33, 46, 0.06);
+  border: 1px solid rgba(244, 33, 46, 0.25);
+  border-left: 3px solid var(--danger);
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--danger);
+  line-height: 1.4;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.group input {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.label {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 500;
+  padding-left: 4px;
+}
+
+/* ─── Специфичные стили ───────────────────────────────────── */
+.subtitle {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-top: -8px;
+}
+
+.textarea {
+  width: 100%;
+  border-radius: 8px;
+  resize: vertical;
+  min-height: 96px;
+  line-height: 1.5;
+}
+
+.agreement {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  cursor: pointer;
+  user-select: none;
+}
+
+.agreementCheckbox {
+  width: 16px !important;
+  min-width: 16px;
+  height: 16px !important;
+  padding: 0 !important;
+  border-radius: 4px !important;
+  margin-top: 2px;
+  flex-shrink: 0;
+  cursor: pointer;
+  accent-color: var(--accent);
+  background: var(--bg-input) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: none !important;
+}
+
+.agreementLink {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+  font-family: inherit;
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  transition: text-decoration-color 0.15s;
+}
+
+.agreementLink:hover { text-decoration-color: var(--accent); }
+
+.btnOutline {
+  width: 100%;
+  padding: 12px;
+  background: none;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--btn-radius);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.btnOutline:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+  border-color: var(--text-muted);
+}
+
+.successIcon {
+  font-size: 48px;
+  line-height: 1;
+}
+
+.successNote {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.activeBadges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 24px;
+}
+
+.activeBadge {
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--success) 12%, transparent);
+  color: var(--success);
+  border: 1px solid color-mix(in srgb, var(--success) 25%, transparent);
+}

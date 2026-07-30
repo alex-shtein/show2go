@@ -1,0 +1,277 @@
+/* ─── Страница профиля организатора ─────────────────────────── */
+.page {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 40px;
+}
+
+.profileLoading,
+.profileError {
+  padding: 40px 20px;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+/* ─── Баннер ─────────────────────────────────────────────────── */
+.banner {
+  width: 100%;
+  height: 160px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 40%, var(--bg) 100%);
+  pointer-events: none;
+}
+
+/* ─── Шапка ──────────────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 16px;
+  margin-top: -54px;
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 2;
+}
+
+.avatar {
+  border-radius: 50%;
+  border: 4px solid var(--bg);
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.avatarPlaceholder {
+  background: linear-gradient(135deg, #aa3bff, #7c3aed);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+/* ─── Имя, username, бейдж ───────────────────────────────────── */
+.identity {
+  padding: 0 16px;
+  margin-bottom: 8px;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--text-h);
+  line-height: 1.2;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  background: rgba(170, 59, 255, 0.1);
+  border: 1px solid rgba(170, 59, 255, 0.22);
+  border-radius: 20px;
+  padding: 2px 8px;
+}
+
+.username {
+  font-size: 15px;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+/* ─── Bio ────────────────────────────────────────────────────── */
+.bio {
+  padding: 0 16px;
+  font-size: 15px;
+  color: var(--text);
+  line-height: 1.55;
+  margin: 8px 0 12px;
+  white-space: pre-wrap;
+}
+
+.showBtn {
+  background: none;
+  border: none;
+  padding: 0;
+  margin-left: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.showBtn:hover {
+  text-decoration: underline;
+}
+
+/* ─── Блок бренда организатора ────────────────────────────────── */
+.orgCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 16px 12px;
+  padding: 10px 14px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.orgInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.orgName {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-h);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.orgMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: 2px;
+}
+
+.orgInn {
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 2px 7px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.orgLink {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--accent);
+  text-decoration: none;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.orgLink:hover {
+  text-decoration: underline;
+}
+
+.bioOrg {
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* ─── Метаданные ─────────────────────────────────────────────── */
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding: 0 16px;
+  margin-bottom: 16px;
+}
+
+.metaItem {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* ─── Разделитель ─────────────────────────────────────────────── */
+.divider {
+  height: 1px;
+  background: var(--border);
+}
+
+/* ─── Заголовок секции ───────────────────────────────────────── */
+.sectionHeaderWrap {
+  padding: 24px 24px 10px;
+}
+
+.sectionHeader {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+@media (max-width: 599px) {
+  .sectionHeaderWrap { padding: 20px 16px 8px; }
+}
+
+/* ─── Пустой стейт ───────────────────────────────────────────── */
+.empty {
+  padding: 52px 20px;
+  text-align: center;
+}
+
+.emptyTitle {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-h);
+  margin-bottom: 6px;
+}
+
+.emptySub {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* ─── Сетка событий ──────────────────────────────────────────── */
+.eventsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding: 0 16px 24px;
+}
+
+@media (max-width: 1279px) and (min-width: 600px) {
+  .eventsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 0 12px 24px;
+  }
+}
+
+@media (max-width: 599px) {
+  .eventsGrid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 0 12px 24px;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .eventsGrid { grid-template-columns: repeat(2, 1fr); }
+}

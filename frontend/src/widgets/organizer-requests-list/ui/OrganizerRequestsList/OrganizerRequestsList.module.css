@@ -1,0 +1,382 @@
+/* ─── Обёртка / состояния ───────────────────────────────────── */
+.wrap {
+  padding: 24px;
+}
+
+.error {
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  background: rgba(244, 33, 46, 0.06);
+  border: 1px solid rgba(244, 33, 46, 0.2);
+  border-left: 3px solid var(--danger);
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--danger);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── Вкладки с всплывающей «+1» ────────────────────────────── */
+.tabsWrap {
+  position: relative;
+}
+
+.floatPlus {
+  position: absolute;
+  top: 4px;
+  transform: translateX(-50%);
+  font-size: 17px;
+  font-weight: 800;
+  pointer-events: none;
+  z-index: 5;
+  animation: floatUp 2.2s ease forwards;
+}
+
+.floatPlusApproved { color: var(--success); }
+.floatPlusRejected { color: var(--danger); }
+
+@keyframes floatUp {
+  0%   { opacity: 0; transform: translate(-50%, 10px) scale(0.7); }
+  12%  { opacity: 1; transform: translate(-50%, -2px) scale(1.25); }
+  22%  { transform: translate(-50%, -6px) scale(1); }
+  70%  { opacity: 1; transform: translate(-50%, -9px) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -28px) scale(0.95); }
+}
+
+/* ─── Обёртка карточки: плавное схлопывание ─────────────────── */
+.cardWrap {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 0.35s ease, opacity 0.35s ease;
+}
+
+.cardWrapLeaving {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.cardWrapInner { overflow: hidden; }
+
+/* ─── Карточка (компактная, разворачиваемая) ────────────────── */
+.card {
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-card);
+  overflow: hidden;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.cardOpen { border-color: var(--accent); }
+
+.tintApproved { border-color: var(--success); background: rgba(0, 186, 124, 0.06); }
+.tintRejected { border-color: var(--danger); background: rgba(244, 33, 46, 0.05); }
+
+/* Баннер результата */
+.resolvedBanner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.resolvedBanner svg { font-size: 20px; flex-shrink: 0; }
+.resolvedApproved { color: var(--success); }
+.resolvedRejected { color: var(--danger); }
+
+/* ─── Шапка (кликабельная) ──────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.header:hover { background: var(--bg-hover); }
+
+.headMain {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-h);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.title svg { flex-shrink: 0; opacity: 0.55; }
+
+.subMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.subMeta > span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.chevron {
+  display: flex;
+  flex-shrink: 0;
+  font-size: 22px;
+  color: var(--text-muted);
+  transition: transform 0.25s;
+}
+
+.chevronOpen { transform: rotate(180deg); }
+
+/* ─── Разворот ──────────────────────────────────────────────── */
+.body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s ease;
+}
+
+.bodyOpen { grid-template-rows: 1fr; }
+
+.bodyInner { overflow: hidden; }
+
+.bodyPad {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 4px 16px 16px;
+  border-top: 1px solid var(--bg-input);
+}
+
+/* ─── Заявитель ─────────────────────────────────────────────── */
+.applicant {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.applicantRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.applicantRow svg { opacity: 0.5; flex-shrink: 0; }
+
+.emailLink {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.emailLink:hover { text-decoration: underline; }
+
+/* ─── Реквизиты для выплат ──────────────────────────────────── */
+.requisites {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-input);
+}
+
+.reqHead {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.reqEmpty {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.reqGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px 20px;
+}
+
+.reqCell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.reqCell > span {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.reqValue {
+  font-size: 14px;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.reqWarn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--warning);
+}
+
+.reqWarn svg { flex-shrink: 0; }
+
+/* ─── Комментарии ───────────────────────────────────────────── */
+.note {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg-input);
+}
+
+.noteAdmin { border-color: rgba(244, 33, 46, 0.25); }
+
+.noteLabel {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+}
+
+.noteAdmin .noteLabel {
+  color: var(--danger);
+  background: rgba(244, 33, 46, 0.04);
+  border-bottom-color: rgba(244, 33, 46, 0.15);
+}
+
+.noteText {
+  padding: 10px 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+  white-space: pre-wrap;
+}
+
+/* ─── Действия ──────────────────────────────────────────────── */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btnApprove,
+.btnReject,
+.btnSecondary {
+  padding: 8px 20px;
+  border-radius: var(--btn-radius);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.15s, background 0.15s, color 0.15s;
+}
+
+.btnApprove {
+  border: none;
+  background: var(--success);
+  color: #fff;
+}
+.btnApprove:hover { opacity: 0.85; }
+.btnApprove:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.btnReject {
+  background: transparent;
+  border: 1px solid var(--danger);
+  color: var(--danger);
+}
+.btnReject:hover { background: rgba(244, 33, 46, 0.06); }
+.btnReject:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.btnSecondary {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.btnSecondary:hover { background: var(--bg-hover); color: var(--text); }
+
+/* ─── Форма отклонения ──────────────────────────────────────── */
+.rejectForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-input);
+}
+
+.rejectTitle {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-h);
+}
+
+.rejectLabel {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.rejectForm textarea {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 8px;
+  resize: vertical;
+  font-size: 14px;
+}
+
+.rejectButtons {
+  display: flex;
+  gap: 8px;
+}
+
+.inlineError {
+  font-size: 13px;
+  color: var(--danger);
+}

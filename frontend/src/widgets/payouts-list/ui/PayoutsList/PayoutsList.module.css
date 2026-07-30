@@ -1,0 +1,458 @@
+/* ─── Обёртка / состояния ───────────────────────────────────── */
+.wrap {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.muted {
+  padding: 8px 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.error {
+  padding: 12px 16px;
+  background: rgba(244, 33, 46, 0.06);
+  border: 1px solid rgba(244, 33, 46, 0.2);
+  border-left: 3px solid var(--danger);
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--danger);
+}
+
+/* ─── Итоговая плашка ───────────────────────────────────────── */
+.summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-input);
+}
+
+.summaryLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.summaryRight {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.summaryValue {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--success);
+  font-variant-numeric: tabular-nums;
+}
+
+.summaryCount {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* ─── Вкладки с всплывающей «+1» ────────────────────────────── */
+.tabsWrap {
+  position: relative;
+}
+
+.floatPlus {
+  position: absolute;
+  top: 4px;
+  transform: translateX(-50%);
+  font-size: 17px;
+  font-weight: 800;
+  pointer-events: none;
+  z-index: 5;
+  color: var(--success);
+  animation: floatUp 2.2s ease forwards;
+}
+
+.floatPlusBack { color: var(--accent); }
+
+@keyframes floatUp {
+  0%   { opacity: 0; transform: translate(-50%, 10px) scale(0.7); }
+  12%  { opacity: 1; transform: translate(-50%, -2px) scale(1.25); }
+  22%  { transform: translate(-50%, -6px) scale(1); }
+  70%  { opacity: 1; transform: translate(-50%, -9px) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -28px) scale(0.95); }
+}
+
+/* ─── Список / карточка ─────────────────────────────────────── */
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Обёртка для плавного схлопывания при отметке «выплачено» */
+.cardWrap {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 0.35s ease, opacity 0.35s ease;
+}
+
+.cardWrapLeaving {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.cardWrapInner { overflow: hidden; }
+
+.card {
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-card);
+  overflow: hidden;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.cardOpen {
+  border-color: var(--accent);
+}
+
+.tintPaid { border-color: var(--success); background: rgba(0, 186, 124, 0.06); }
+
+/* Баннер результата перед схлопыванием */
+.resolvedBanner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--success);
+}
+
+.resolvedBanner svg { font-size: 20px; flex-shrink: 0; }
+
+.resolvedBannerBack { color: var(--text-muted); }
+
+/* Кнопки действия выплаты */
+.payActions {
+  margin-top: 16px;
+  display: flex;
+}
+
+.btnPaid {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border: none;
+  border-radius: var(--btn-radius);
+  background: var(--success);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.btnPaid:hover { opacity: 0.88; }
+.btnPaid:disabled { opacity: 0.5; cursor: default; }
+
+.btnUnmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--btn-radius);
+  background: none;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.btnUnmark:hover { background: var(--bg-hover); color: var(--text); }
+.btnUnmark:disabled { opacity: 0.5; cursor: default; }
+
+.paidMeta {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--success);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.head:hover {
+  background: var(--bg-hover);
+}
+
+.headMain {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-h);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.subMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.subMeta > span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.badgeWarn {
+  padding: 2px 8px;
+  border-radius: 40px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(245, 158, 11, 0.14);
+  color: var(--warning);
+}
+
+.nums {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.sold {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.toPayWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+}
+
+.toPayLabel {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.toPay {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--success);
+  font-variant-numeric: tabular-nums;
+}
+
+.chevron {
+  display: flex;
+  flex-shrink: 0;
+  font-size: 22px;
+  color: var(--text-muted);
+  transition: transform 0.25s;
+}
+
+.chevronOpen { transform: rotate(180deg); }
+
+/* ─── Разворот (плавно) ─────────────────────────────────────── */
+.bodyGrid {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s ease;
+}
+
+.bodyGridOpen { grid-template-rows: 1fr; }
+
+.bodyInner { overflow: hidden; }
+
+.bodyPad {
+  padding: 4px 16px 16px;
+  border-top: 1px solid var(--bg-input);
+}
+
+/* ─── Таблица отчёта (скроллится вбок на мобиле) ────────────── */
+.tableScroll {
+  margin-top: 12px;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.table th {
+  padding: 7px 10px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+}
+
+.table td {
+  padding: 8px 10px;
+  color: var(--text);
+  border-bottom: 1px solid var(--bg-input);
+}
+
+.table th:not(:first-child),
+.table td:not(:first-child) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── Итоги-«чек» ───────────────────────────────────────────── */
+.totals {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.totals > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.totals span { color: var(--text-muted); }
+.totals b { color: var(--text-h); font-variant-numeric: tabular-nums; }
+
+.neg { color: var(--danger); }
+
+.toPayRow {
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.toPayRow span { color: var(--text); font-weight: 600; font-size: 15px; }
+.toPayRow b { color: var(--success); font-size: 18px; }
+
+/* ─── Warn ──────────────────────────────────────────────────── */
+.warnBox {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(245, 158, 11, 0.12);
+  color: var(--warning);
+  font-size: 13px;
+  line-height: 1.5;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.warnBox svg { flex-shrink: 0; margin-top: 2px; }
+
+/* ─── Реквизиты ─────────────────────────────────────────────── */
+.requisites {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-input);
+}
+
+.reqHead {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.reqEmpty {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--warning);
+}
+
+.reqEmpty svg { flex-shrink: 0; margin-top: 2px; }
+
+.reqGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px 20px;
+}
+
+.reqCell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.reqCell > span {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.reqValue {
+  font-size: 14px;
+  color: var(--text);
+  word-break: break-word;
+}
+
+/* ─── Скелетон загрузки ─────────────────────────────────────── */
+.skeletonList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skeletonCard {
+  height: 66px;
+  border-radius: 12px;
+}

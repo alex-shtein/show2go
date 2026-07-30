@@ -1,0 +1,58 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Обычный (не моноширинный) — для имён/названий */
+.rowPlain {
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.rowPlain .value,
+.rowPlain .link {
+  word-break: normal;
+}
+
+.label {
+  color: var(--text-muted);
+}
+
+.value {
+  color: var(--text);
+  word-break: break-all;
+}
+
+.link {
+  color: var(--accent);
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.btn {
+  display: flex;
+  padding: 2px;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.btn:hover,
+.btnCopied {
+  color: var(--accent);
+}
+
+.copied {
+  font-size: 11px;
+  color: var(--accent);
+}

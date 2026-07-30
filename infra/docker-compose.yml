@@ -1,0 +1,83 @@
+# show2go — модульный монолит: postgres + redis + backend + frontend(nginx).
+# Запуск: make up   (или docker compose up -d --build)
+name: show2go
+
+services:
+
+  # ── Инфраструктура ──────────────────────────────────────────────────────────
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-show2go}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-show2go}
+      POSTGRES_DB: show2go
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-show2go} -d show2go"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: redis-server --requirepass ${REDIS_PASSWORD:-redis_password}
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD:-redis_password}", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # ── Монолит (бывшие api-gateway + 6 сервисов) ─────────────────────────────────
+  backend:
+    image: registry.gitlab.com/alex-shtein/show2go/backend:latest
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    stop_grace_period: 35s
+    env_file: ../.env
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_DB: show2go
+      REDIS_URL: redis://:${REDIS_PASSWORD:-redis_password}@redis:6379/0
+      MEDIA_ROOT: /app/media
+      MEDIA_BASE_URL: /media
+    volumes:
+      - media_data:/app/media
+    healthcheck:
+      test: ["CMD-SHELL", "python3 -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/health')\""]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 25s
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  # ── Фронтенд + nginx (статика, прокси /api и /media на backend) ────────────────
+  frontend:
+    image: registry.gitlab.com/alex-shtein/show2go/frontend:latest
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./certs:/etc/nginx/certs:ro
+      - media_data:/media-root:ro
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
+  redis_data:
+  media_data:

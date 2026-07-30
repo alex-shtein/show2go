@@ -1,0 +1,61 @@
+# show2go — тестовый стек монолита.
+#  • postgres-test (5433) + redis-test (6380) — для интеграционных тестов
+#    (conftest поднимает только postgres-test, чистит схему, гонит Alembic).
+#  • backend — монолит на тестовой БД, для e2e (порт 8000).
+name: show2go-test
+
+services:
+  postgres-test:
+    image: postgres:17-alpine
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_USER: show2go
+      POSTGRES_PASSWORD: show2go
+      POSTGRES_DB: show2go_test
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U show2go -d show2go_test"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  redis-test:
+    image: redis:7-alpine
+    ports:
+      - "6380:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    image: registry.gitlab.com/alex-shtein/show2go/backend:test
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"
+    # Без .env.test — для тестов хватает дефолтов Settings + значений ниже.
+    environment:
+      JWT_SECRET_KEY: ci-test-jwt-secret-key
+      POSTGRES_HOST: postgres-test
+      POSTGRES_PORT: 5432
+      POSTGRES_USER: show2go
+      POSTGRES_PASSWORD: show2go
+      POSTGRES_DB: show2go_test
+      REDIS_URL: redis://redis-test:6379/0
+      MEDIA_ROOT: /app/media
+      MEDIA_BASE_URL: /media
+      PAYMENT_GATEWAY: stub
+    healthcheck:
+      test: ["CMD-SHELL", "python3 -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/health')\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    depends_on:
+      postgres-test:
+        condition: service_healthy
+      redis-test:
+        condition: service_healthy

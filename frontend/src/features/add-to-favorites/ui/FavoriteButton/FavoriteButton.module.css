@@ -1,0 +1,16 @@
+.btn {
+  border: none;
+  background: none;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  filter: drop-shadow(0 1px 3px rgba(0,0,0,0.6));
+  transition: color 0.18s, transform 0.18s;
+}
+
+.btn:hover { color: #ff4d6d; transform: scale(1.2); }
+.active     { color: #ff4d6d; }

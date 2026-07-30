@@ -1,0 +1,23 @@
+.addrMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 4px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.addrPart {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+@media (max-width: 599px) {
+  .addrPart {
+    width: 100%;
+    justify-content: center;
+  }
+}

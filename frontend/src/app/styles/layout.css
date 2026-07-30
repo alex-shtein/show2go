@@ -1,0 +1,328 @@
+/*
+  Сетка 6 колонок.
+
+  Ширина sidebar НЕ зависит от vw: её считает Sidebar.jsx по самой длинной
+  метке текущего меню (canvas measureText) и кладёт в --sidebar-w-auto.
+  Поэтому у обычного юзера sidebar узкий (~195px), в админке шире.
+
+  ≥ 1700px (большие FHD/2K-мониторы):
+    col: 1      2           3    4    5      6
+         [пусто][sidebar   ][   main        ][пусто]
+    Интерфейс центрирован в col 2–5 (66.6vw). Sidebar = авто-ширина, main = остаток.
+
+  1280–1699px (ноутбуки FHD-с-масштабом, HD, WXGA):
+    col: 1    2    3    4    5    6
+         [sidebar][        main         ]
+    Полная ширина. Sidebar = авто-ширина, main = остаток.
+
+  < 600px (телефон):
+    Main = 100% ширины. Sidebar = таббар снизу.
+*/
+
+:root {
+  --col:        calc(100vw / 6);
+  --header-h:   53px;
+  --panel-gap:  12px;                      /* зазор вокруг плавающей панели контента */
+
+  /* Ширина sidebar = по самой длинной метке текущего меню (выставляет Sidebar.jsx
+     через --sidebar-w-auto). До инициализации/без JS — запасные 240px. */
+  --sidebar-w: var(--sidebar-w-auto, 240px);
+  --shell-w:   calc(var(--col) * 4);       /* col 2+3+4+5 */
+  --shell-ml:  var(--col);                 /* отступ слева = col 1 */
+}
+
+@media (max-width: 1699px) {
+  :root {
+    /* Полная ширина: центрирование выключено, main = остаток */
+    --col:        calc(100vw / 4);
+    --shell-w:    100%;
+    --shell-ml:   0px;
+  }
+}
+
+@media (max-width: 599px) {
+  :root {
+    --header-h:   48px;
+    --sidebar-w:  100vw;
+    --shell-w:    100%;
+    --shell-ml:   0px;
+    --panel-gap:  0px;       /* на телефоне панель во всю ширину, без зазора */
+  }
+}
+
+/* ─── Внешняя обёртка — вся страница ────────────────────────── */
+.shell {
+  /* Внешний скролл: обёртка растёт по контенту, прокручивается документ (окно).
+     clip, не hidden — иначе overflow-y:auto создаёт лишний скролл-контейнер. */
+  min-height: 100vh;
+  background: var(--bg-page);
+  overflow-x: clip;
+}
+
+/* ─── Внутренний контейнер — ограничен шириной, прижат влево ── */
+.shell-inner {
+  display: flex;
+  width: var(--shell-w);
+  margin-left: var(--shell-ml);
+  min-height: 100vh;
+  border-right: 1px solid var(--border);
+}
+
+@media (max-width: 599px) {
+  /* На телефоне — обычный скролл страницы (фикс. высота только на десктопе) */
+  .shell {
+    height: auto;
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+  .shell-inner {
+    flex-direction: column;
+    border-left: none;
+    border-right: none;
+    width: 100%;
+    max-width: 100vw;
+    height: auto;
+    overflow-x: clip;
+  }
+}
+
+/* ─── Колонка сайдбара ───────────────────────────────────────── */
+.shell-sidebar {
+  width: var(--sidebar-w);
+  flex-shrink: 0;
+  position: fixed;
+  top: 0;
+  left: var(--shell-ml);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: width 0.22s ease;
+  overflow: hidden;
+  z-index: 50;
+}
+
+@media (max-width: 599px) {
+  .shell-sidebar {
+    width: 100vw !important;
+    height: auto;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    top: auto;
+    z-index: 100;
+    transition: none;
+    flex-shrink: 0;
+    align-self: auto;
+  }
+}
+
+/* ─── Основная колонка ───────────────────────────────────────── */
+.app-main {
+  flex: 1;
+  min-width: 0;
+  /* display: block — контент течёт и скроллится; flex-колонка с фикс. высотой
+     сжимала бы высокие элементы (карусель фото обрезалась). */
+  display: block;
+  /* Плавающая скруглённая панель: растёт по контенту, прокручивается документ.
+     Рамка-зазор через маргины — фиолетовый фон виден сверху/снизу/по бокам.
+     min-height = один экран (минус шапка и нижний зазор), чтобы при малом
+     контенте панель занимала весь экран. */
+  min-height: calc(100vh - var(--header-h) - var(--panel-gap));
+  margin-top: var(--header-h);
+  margin-left: var(--sidebar-w);
+  margin-right: var(--panel-gap);
+  margin-bottom: var(--panel-gap);
+  background: var(--bg);
+  border-radius: 16px;
+  /* clip (не hidden): обрезает горизонтальный вылет об стенки панели, но НЕ
+     создаёт скролл-контейнер (hidden сделал бы overflow-y:auto → внутренний скролл).
+     Вертикально скроллится документ. */
+  overflow-x: clip;
+  transition: margin-left 0.22s ease;
+}
+
+/* Внешний скролл: прокручивается документ, используется нативный скроллбар окна.
+   Кастомный overlay-бегунок больше не нужен. */
+.app-scrollthumb { display: none; }
+
+@media (max-width: 599px) {
+  /* На телефоне — обычный скролл страницы, контент во всю ширину и
+     во всю высоту (от шапки до таббара) даже при малом контенте */
+  .app-main {
+    height: auto;
+    min-height: 100vh;
+    margin: 0;
+    padding-top: var(--header-h);
+    padding-bottom: 64px;
+    border-radius: 0;
+    overflow: visible;
+  }
+}
+
+/* ─── Шапка страницы ─────────────────────────────────────────── */
+.app-header {
+  position: fixed;
+  top: 0;
+  left: calc(var(--shell-ml) + var(--sidebar-w));
+  width: calc(var(--shell-w) - var(--sidebar-w));
+  z-index: 10;
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 0;
+  /* слева — по краю карточек (панель вплотную к сайдбару + padding сеток 16px);
+     справа — с учётом зазора панели */
+  padding-left: 16px;
+  padding-right: calc(var(--panel-gap) + 16px);
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-h);
+  background: var(--bg-page);
+  /* синхронно с .shell-sidebar (width) и .app-main (margin-left) */
+  transition: left 0.22s ease, width 0.22s ease;
+}
+
+@media (max-width: 1699px) {
+  .app-header {
+    font-size: 18px;
+    left: var(--sidebar-w);
+    width: calc(100vw - var(--sidebar-w));
+  }
+}
+
+@media (max-width: 599px) {
+  .app-header {
+    font-size: 17px;
+    padding: 0 12px;
+    left: 0;
+    width: 100%;
+  }
+}
+
+/* ─── Тело страницы (контент внутри панели .app-main) ────────── */
+.app-main-body {
+  flex: 1;
+}
+
+/* ─── Распорка для страниц с футером ──────────────────────────────
+   Заполняет видимую высоту панели, выталкивая .footer ниже фолда:
+   при малом контенте футер не виден, появляется только при скролле,
+   но прижат к нижней кромке панели (пустоты под футером нет).
+   При большом контенте — растёт вместе с ним, футер идёт снизу.
+
+   min-height в абсолютных единицах вьюпорта (той же формулой, что height
+   у .app-main), а НЕ в %: процент от родителя при рефлоу сетки резолвится
+   ненадёжно — распорка может схлопнуться, и футер уедет вверх за карточками. */
+.page-content {
+  min-height: calc(100vh - var(--header-h) - var(--panel-gap));
+}
+
+@media (max-width: 599px) {
+  /* на телефоне .app-main height:auto → % не резолвится; считаем от вьюпорта
+     (минус шапка сверху и место под таббар снизу — как padding у .app-main) */
+  .page-content {
+    min-height: calc(100vh - var(--header-h) - 64px);
+  }
+}
+
+/* ─── Свёрнутый сайдбар (десктоп) ───────────────────────────── */
+@media (min-width: 600px) {
+  .shell-inner[data-collapsed] .shell-sidebar {
+    width: 68px;
+  }
+
+  .shell-inner[data-collapsed] .app-main {
+    margin-left: 68px;
+  }
+
+  .shell-inner[data-collapsed] .app-header {
+    left: calc(var(--shell-ml) + 68px);
+    width: calc(var(--shell-w) - 68px);
+  }
+}
+
+@media (min-width: 600px) and (max-width: 1699px) {
+  .shell-inner[data-collapsed] .app-header {
+    left: 68px;
+    width: calc(100vw - 68px);
+  }
+}
+
+@media (max-width: 599px) {
+  .shell-inner[data-collapsed] .shell-sidebar {
+    width: 100vw !important;
+  }
+}
+
+/* ─── Логотип — шапка колонки сайдбара ──────────────────────── */
+.logo-col {
+  flex-shrink: 0;
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  border-right: 1px solid var(--border);
+}
+
+.logo-link {
+  display: flex;
+  align-items: center;
+  border-radius: 8px;
+  padding: 4px 6px;
+  transition: background 0.15s;
+  text-decoration: none;
+}
+
+.logo-link:hover {
+  background: var(--bg-hover);
+}
+
+.logo-svg {
+  height: 52px;
+  width: auto;
+  overflow: visible;
+}
+
+.logo-text {
+  /* при разворачивании — появляется после начала расширения sidebar */
+  transition: opacity 0.15s ease 0.12s;
+}
+
+.shell-inner[data-collapsed] .logo-text {
+  opacity: 0;
+  pointer-events: none;
+  /* при сворачивании — исчезает мгновенно, до начала анимации sidebar */
+  transition: opacity 0.08s ease 0s;
+}
+
+@media (max-width: 1699px) {
+  .logo-col {
+    padding: 0 8px;
+  }
+}
+
+@media (max-width: 599px) {
+  .logo-col {
+    display: none;
+  }
+}
+
+/* ─── Режим списка событий (используется EventCard module) ───── */
+.events-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+
+/* Устаревшие классы */
+.app-shell, .events-shell,
+.app-inner, .events-inner,
+.app-sidebar-wrap, .events-sidebar-wrap,
+.app-aside, .app-content-area,
+.app-spacer-left, .app-spacer-right,
+.events-content-area { display: none; }

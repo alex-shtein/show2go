@@ -1,0 +1,113 @@
+/* Прокрутка есть, но полосу не показываем */
+.scrollArea {
+  scrollbar-width: none;        /* Firefox */
+  -ms-overflow-style: none;     /* IE/Edge */
+}
+.scrollArea::-webkit-scrollbar {
+  display: none;                /* Chrome/Safari */
+}
+
+/* Поле: label над карточкой-инпутом. Единственная выделенная карточка на строку. */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.fieldReadonly {
+  opacity: 0.75;
+}
+.fieldLabelRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.fieldLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.fieldHint {
+  font-size: 11px;
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+/* Инпут — выделенная карточка (видимая рамка, чтобы строки не сливались) */
+.fieldInput {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-input);
+  color: var(--text);
+  font-size: 15px;
+  font-family: inherit;
+  padding: 10px 14px;
+  outline: none;
+  resize: vertical;
+  box-sizing: border-box;
+  transition: border-color 0.15s;
+}
+/* Перебиваем глобальный фокус-ринг (index.css), чтобы не было второй пилюли */
+.fieldInput:focus {
+  border-color: var(--accent);
+  background: var(--bg-input);
+  box-shadow: none;
+}
+.fieldInput:read-only {
+  color: var(--text-muted);
+  cursor: default;
+}
+.fieldInput::placeholder {
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+
+/* Заголовок секции «Организатор» */
+.sectionTitle {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+/* Компактный аватар в редакторе профиля */
+.avatarWrap {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-secondary, var(--bg-input));
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.avatarImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatarOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.avatarWrap:hover .avatarOverlay {
+  opacity: 1;
+}
